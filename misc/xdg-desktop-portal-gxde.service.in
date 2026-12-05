@@ -6,6 +6,11 @@ After=graphical-session.target
 [Service]
 Type=dbus
 BusName=org.freedesktop.impl.portal.desktop.gxde
+# 登录时本服务由 dde-osd 经 D-Bus 提前激活，早于 startdde 把会话环境发布给
+# systemd/dbus（QT_QPA_PLATFORMTHEME=deepin 来自 /etc/profile.d/gxde.sh）。
+# 缺了它，Qt 不会加载 libqdeepin 平台主题，QFileDialog 会退回 Qt 自带的内置
+# 对话框（文件选择框没有 GXDE 样式）。这里显式固定，保证任何激活时机一致。
+Environment=QT_QPA_PLATFORMTHEME=deepin
 ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/xdg-desktop-portal-gxde
 Restart=on-failure
 RestartPreventExitStatus=1

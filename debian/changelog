@@ -1,3 +1,13 @@
+xdg-desktop-portal-gxde (1.2.6) unstable; urgency=medium
+
+  * 修复登录后文件选择框退回 Qt 内置对话框（无 GXDE 主题）的问题：
+    本服务在登录时由 dde-osd 提前 D-Bus 激活，早于 startdde 把会话环境
+    发布给 systemd/dbus，unit 里缺少 QT_QPA_PLATFORMTHEME=deepin，Qt 不
+    加载 libqdeepin 平台主题，QFileDialog 退回内置实现。在 unit 中显式
+    固定该变量，保证任何激活时机都一致。
+
+ -- shenmo <shenmo@spark-app.store>  Sat, 05 Dec 2026 19:32:50 +0800
+
 xdg-desktop-portal-gxde (1.2.5) UNRELEASED; urgency=medium
 
   * 修复高版本PipeWire在录屏时会导致任何正在使用的录屏客户端崩溃的问题
